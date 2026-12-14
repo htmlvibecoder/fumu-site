@@ -20,5 +20,8 @@ export const siteConfig = {
   basePath,
   canonicalPath,
   homeUrl,
+  title: "FUMU | Handmade Chilli Oil & Kimchi in Bolton",
+  description: "Explore FUMU Original and Superhot chilli oils and small-batch kimchi, handmade in Bolton, Greater Manchester. Meet the range and check ingredients.",
+  shareImage: homeUrl + "assets/prod_edites.png",
   siteOrigin,
 };

@@ -4,24 +4,26 @@ import "./globals.css";
 import { HashUrlCleaner } from "./components/hash-url-cleaner";
 import { siteConfig } from "./site-config";
 
-const ogImagePath = `${siteConfig.basePath}/assets/fumu_guy.jpg`;
+import { contactSectionContent } from "./data/site-content";
+import { Analytics } from "./components/analytics";
 
-const localBusinessJsonLd = {
+const { title, description, homeUrl, shareImage } = siteConfig;
+const organization = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Organization",
+  "@id": homeUrl + "#organization",
   name: "FUMU",
-  alternateName: "FUMU Manchester",
-  image: `${siteConfig.siteOrigin}${ogImagePath}`,
-  url: siteConfig.homeUrl,
-  description:
-    "FUMU is handmade in Bolton: bold chilli oils and ferments built to wake up everyday food.",
-  areaServed: ["Bolton", "Manchester", "United Kingdom"],
+  logo: homeUrl + "assets/fumu_guy.jpg",
+  image: shareImage,
+  url: homeUrl,
+  description,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Manchester",
+    addressLocality: "Bolton",
+    addressRegion: "Greater Manchester",
     addressCountry: "GB",
   },
-  sameAs: ["https://www.instagram.com/fumu.chilli/"],
+  sameAs: [contactSectionContent.instagramUrl],
 };
 
 const kanit = Kanit({
@@ -38,47 +40,25 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteOrigin),
-  title: {
-    default: "FUMU Manchester | Small-batch Chilli Oil UK",
-    template: "%s | FUMU",
-  },
-  description:
-    "Handmade in Manchester. FUMU chilli oils and ferments bring layered heat, crunch, and serious flavour to everyday meals.",
-  keywords: [
-    "FUMU chilli oil",
-    "handmade chilli oil Manchester, Bolton",
-    "small-batch chilli oil UK",
-    "artisan chilli oil Manchester, Bolton",
-    "Asian condiments Manchester, Bolton",
-    "FUMU Manchester, Bolton",
-  ],
-  alternates: {
-    canonical: siteConfig.canonicalPath,
-  },
+  title,
+  description,
+  alternates: { canonical: homeUrl },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: siteConfig.canonicalPath,
+    url: homeUrl,
     siteName: "FUMU",
-    title: "FUMU Manchester | Small-batch Chilli Oil UK",
-    description:
-      "Handmade in Manchester. FUMU chilli oils and ferments bring layered heat, crunch, and serious flavour to everyday meals.",
-    images: [
-      {
-        url: ogImagePath,
-        width: 1200,
-        height: 1200,
-        alt: "FUMU chilli oil brand mascot",
-      },
-    ],
+    title,
+    description,
+    images: [{
+      url: shareImage,
+      width: 1456,
+      height: 732,
+      alt: "FUMU Superhot and Original chilli oils with kimchi",
+    }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "FUMU Manchester | Small-batch Chilli Oil UK",
-    description:
-      "Handmade in Manchester. FUMU brings layered heat, crunch, and big flavour to everyday food.",
-    images: [ogImagePath],
-  },
+  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   robots: {
     index: true,
     follow: true,
@@ -104,16 +84,17 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className={`${kanit.variable} ${spaceMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <HashUrlCleaner />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );

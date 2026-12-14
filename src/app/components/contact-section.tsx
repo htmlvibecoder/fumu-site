@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type JSX } from "react";
+import { trackEnquiry } from "./analytics";
 import { contactSectionContent } from "../data/site-content";
 
 export function ContactSection(): JSX.Element {
@@ -31,6 +32,7 @@ export function ContactSection(): JSX.Element {
 
             form.reset();
             setSubmissionState("success");
+            trackEnquiry();
         } catch {
             setSubmissionState("error");
             setSubmissionError("Message did not send. Try again in a sec.");
@@ -48,6 +50,7 @@ export function ContactSection(): JSX.Element {
                         <p className="mt-2 text-sm text-neutral-700">{contactSectionContent.locationText}</p>
                         <div className="mt-3 space-y-2">
                             <a
+                                data-fumu-event="email_click"
                                 href={`mailto:${contactSectionContent.emailAddress}`}
                                 aria-label={`Email FUMU at ${contactSectionContent.emailAddress}`}
                                 className="motion-lift flex min-h-11 items-center rounded-none border border-black px-3 py-2 text-sm transition-colors hover:bg-black hover:text-white"
@@ -55,6 +58,7 @@ export function ContactSection(): JSX.Element {
                                 {contactSectionContent.emailLabel}
                             </a>
                             <a
+                                data-fumu-event="instagram_click"
                                 href={contactSectionContent.instagramUrl}
                                 target="_blank"
                                 rel="noreferrer"

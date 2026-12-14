@@ -47,6 +47,8 @@ function ProductCard({ product, onFindOutMore }: { product: Product; onFindOutMo
                 <div className="pt-1">
                     <button
                         type="button"
+                        data-fumu-event="product_details"
+                        data-product={product.name}
                         onClick={() => onFindOutMore(product)}
                         className="motion-lift min-h-11 w-full rounded-none border border-black px-3 py-2 font-mono text-xs uppercase tracking-widest transition-colors hover:bg-black hover:text-white sm:w-auto"
                     >

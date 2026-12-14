@@ -1,5 +1,4 @@
 import type { JSX } from "react";
-import type { Metadata } from "next";
 import { AboutSection } from "./components/about-section";
 import { ContactSection } from "./components/contact-section";
 import { HeroSection } from "./components/hero-section";
@@ -16,19 +15,11 @@ import {
 } from "./data/site-content";
 import { siteConfig } from "./site-config";
 
-export const metadata: Metadata = {
-  title: "FUMU | Handmade Chilli Oil and Asian Condiments",
-  description:
-    "Explore FUMU chilli oil in Bolton and Manchester, including product photography, gallery highlights, and the full small-batch product line.",
-  alternates: {
-    canonical: siteConfig.canonicalPath,
-  },
-};
-
 export default function Page(): JSX.Element {
   const productListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": siteConfig.homeUrl + "#range",
     name: "FUMU Product Line",
     itemListElement: products.map((product, index) => ({
       "@type": "ListItem",
@@ -40,7 +31,7 @@ export default function Page(): JSX.Element {
         description: product.note,
         category: "Asian condiments",
         size: product.size,
-        image: `${siteConfig.siteOrigin}${siteConfig.basePath}/assets/fumu_guy.jpg`,
+        image: siteConfig.homeUrl + "assets/" + product.name.toLowerCase() + "_edited.png",
         brand: {
           "@type": "Brand",
           name: "FUMU",
@@ -52,19 +43,13 @@ export default function Page(): JSX.Element {
   const webPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "FUMU Manchester, Bolton | Handmade Chilli Oil and Asian Condiments",
+    name: siteConfig.title,
     url: siteConfig.homeUrl,
-    description:
-      "FUMU chilli oil is handmade in Bolton and  Manchester, UK. Discover small-batch Asian condiments, product photography, gallery highlights, and product details.",
-    primaryImageOfPage: `${siteConfig.siteOrigin}${siteConfig.basePath}/assets/fumu_guy.jpg`,
+    description: siteConfig.description,
+    image: siteConfig.shareImage,
     inLanguage: "en-GB",
-    about: [
-      "FUMU chilli oil",
-      "handmade chilli oil Manchester",
-      "handmade chilli oil Bolton",
-      "small-batch chilli oil UK",
-      "Asian condiments Manchester, Bolton",
-    ],
+    publisher: { "@id": siteConfig.homeUrl + "#organization" },
+    mainEntity: { "@id": siteConfig.homeUrl + "#range" },
   };
 
   return (
