@@ -17,6 +17,61 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+
+  /* Scope the palette to the homepage, including dialogs mounted on body. */
+  body:has(> main.homepage) {
+    color-scheme: dark;
+    background: var(--background);
+    --color-neutral-100: #242424;
+    --color-neutral-500: #aaa;
+    --color-neutral-600: #bdbdbd;
+    --color-neutral-700: #d4d4d4;
+
+    .text-black {
+      color: var(--foreground);
+    }
+
+    .bg-white {
+      background-color: #171717;
+    }
+
+    .border-black,
+    .divide-black > :not(:last-child) {
+      border-color: #737373;
+    }
+
+    .text-red-700 {
+      color: #ff8585;
+    }
+
+    .focus\:border-red-600:focus {
+      border-color: #ff8585;
+    }
+
+    .decoration-black\/40 {
+      text-decoration-color: #ffffff80;
+    }
+
+    /* Match the white canvas of the monochrome mascot to the dark page. */
+    header img[src*="fumu_guy.jpg"] {
+      filter: invert(91%);
+    }
+
+    .mascot-float img {
+      filter: invert(96%);
+    }
+
+    @media (hover: hover) {
+      .hover\:bg-black:hover {
+        background-color: var(--foreground);
+        color: var(--background);
+      }
+
+      .hover\:decoration-black:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
 }
 
 body {

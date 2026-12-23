@@ -53,7 +53,7 @@ export default function Page(): JSX.Element {
   };
 
   return (
-    <main className="min-h-screen w-full text-black">
+    <main className="homepage min-h-screen w-full text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productListJsonLd) }}
