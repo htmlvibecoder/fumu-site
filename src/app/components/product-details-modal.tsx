@@ -52,7 +52,7 @@ export function ProductDetailsModal({ product, onClose }: ProductDetailsModalPro
             <div className="modal-panel w-full max-w-xl rounded-none border border-black bg-white p-6 text-black shadow-2xl" onClick={(event) => event.stopPropagation()}>
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <p className="font-mono text-xs uppercase tracking-widest text-neutral-600">Product Details</p>
+                        <p className="font-mono text-xs uppercase tracking-widest text-neutral-600">Product info</p>
                         <h3 className="mt-2 font-sans text-3xl font-black tracking-tighter">{product.name}</h3>
                     </div>
                     <button
