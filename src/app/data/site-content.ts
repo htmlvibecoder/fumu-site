@@ -22,7 +22,7 @@ const mascotImage = {
 
 export const productPhotoSpotlightContent: ProductPhotoSpotlightContent = {
   eyebrow: "Loadout",
-  title: "Meet The Full FUMU Range",
+  title: "Meet the full FUMU range",
   description:
     "From all-day flavour builders to serious face-tingle heat, the FUMU range is built for noodles, rice, eggs, and rogue fridge meals." +
     "\nSmall-batch in Bolton with layered chilli depth, aromatic lift, and a clean finish that keeps you coming back.",
