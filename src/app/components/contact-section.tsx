@@ -134,7 +134,7 @@ export function ContactSection(): JSX.Element {
                         className="modal-panel w-full max-w-xl rounded-none border border-black bg-white p-6 text-black shadow-2xl"
                         onClick={(event) => event.stopPropagation()}
                     >
-                        <p className="font-mono text-xs uppercase tracking-widest text-neutral-600">Message delivered</p>
+                        <p className="font-mono text-xs uppercase tracking-widest text-neutral-600">Message sent</p>
                         <h3 className="mt-2 font-sans text-2xl font-black tracking-tighter sm:text-3xl">You are in. We got it.</h3>
                         <p className="mt-3 text-sm leading-relaxed text-neutral-700">
                             Your message landed. We will get back to you soon.
